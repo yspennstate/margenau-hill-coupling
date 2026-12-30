@@ -8,4 +8,8 @@ eps 0.1   theta 0.0001  forced/|q| 1.99967  column ratio 3.59904
 eps 0.01  theta 0.1     forced/|q| 1.00167  column ratio 1.00333
 eps 0.01  theta 0.01    forced/|q| 1.89959  column ratio 3.57920
 eps 0.01  theta 0.0001  forced/|q| 1.99899  column ratio 3.95610
+tau 0.01: largest |Gamma/tau - J+| over 40 random (H, psi): 3.828e-02
+tau 0.001: largest |Gamma/tau - J+| over 40 random (H, psi): 3.841e-03
+tau 0.0001: largest |Gamma/tau - J+| over 40 random (H, psi): 3.842e-04
+Pauli bases: largest constant on the grid 1.171573, 4 - 2 sqrt 2 = 1.171573
 PASSED

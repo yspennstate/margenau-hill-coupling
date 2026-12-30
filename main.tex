@@ -24,13 +24,14 @@ $\Re\tr(\rho F_iE_j)$, the Margenau--Hill quasiprobability, have the two outcome
 negative. We prove that there is always a joint distribution with the same marginals whose value at $(i,j)$ is at most
 twice the positive part of $\Re\tr(\rho F_iE_j)$. The factor two is best possible, already for a pure state of a qubit
 measured in two orthonormal bases. For a unitary transformation this is a coupling of the input and output
-probabilities which gives no weight to a pair with negative quasiprobability, and for a short time step the bound is
-the one of Bell's jump process.
+probabilities which gives no weight to a pair with negative quasiprobability. For a short time step, the couplings of
+this kind which change the outcome with the largest probability move it at the rates of Bell's jump process, to first
+order in the step.
+\end{abstract}
 
-\smallskip\noindent\emph{MSC 2020:} 81P16, 60E05, 05C21.
+\noindent\emph{MSC 2020:} 81P16, 60E05, 05C21.
 \emph{Keywords:} Margenau--Hill distribution, Kirkwood--Dirac distribution, coupling, max-flow min-cut, hidden
 variables.
-\end{abstract}
 
 \section{Introduction}\label{sec:intro}
 Let $\rho$ be a density matrix on a finite-dimensional Hilbert space, and let $(F_i)_{i\le m}$ and $(E_j)_{j\le n}$
@@ -86,12 +87,34 @@ $1$, and let $J_{ij}=2\Im\langle\psi,P_iHP_j\psi\rangle$ be the probability curr
 introduced the jump process on the labels which goes from $j$ to $i\ne j$ at the rate
 $J_{ij}^+/\|P_j\psi\|^2$; it has the Born probabilities at all times, see also~\cite{BD}. In a time step $\tau$ this
 asks for a joint distribution of the labels at times $t$ and $t+\tau$ with off-diagonal entries close to
-$\tau J_{ij}^+$. With $E_j=P_j$ and $F_i=e^{i\tau H}P_ie^{-i\tau H}$ one has, for $i\ne j$,
+$\tau J_{ij}^+$. With $\rho=\psi\psi^*$, $E_j=P_j$ and $F_i=e^{i\tau H}P_ie^{-i\tau H}$ one has, for $i\ne j$,
 \[
  2\,q_{ij}=\tau J_{ij}+O(\tau^2)\qquad(\tau\to0),
 \]
-so Theorem~\ref{thm:main} gives, for a time step of any length, a joint distribution obeying the bound which Bell's
-process obeys for infinitesimal steps.
+the implied constant depending on $H$ and $\psi$. So the bound of Theorem~\ref{thm:main} agrees with Bell's to first
+order, and it holds for a time step of any length.
+
+\begin{theorem}\label{thm:short}
+Fix $\psi$, $H$ and the $P_j$, and for $\tau>0$ let $\Gamma$ be, among the distributions of Theorem~\ref{thm:main} for
+$\rho=\psi\psi^*$, $E_j=P_j$ and $F_i=e^{i\tau H}P_ie^{-i\tau H}$, one with the smallest trace $\sum_i\Gamma_{ii}$.
+Then, for all $i\ne j$,
+\[
+ \Gamma_{ij}=\tau J_{ij}^++O(\tau^2)\qquad(\tau\to0).
+\]
+\end{theorem}
+
+In words: if the label is changed with as large a probability as the bound allows, then it moves along the current as
+in Bell's process.
+
+Barrett, Leifer and Tumulka~\cite{BLT} studied the question of a Bell process in discrete time. From the numbers
+$q_{ij}$ one obtains the current $q_{ij}-q_{ji}$. They observed that it can move more probability away from a label
+than the label carries, and argued that there is no genuine analogue of Bell's process given by a formula for the
+current. As a substitute they proposed to sample the process in continuous time, after a choice of $H$ with
+$U=e^{-i\tau H}$. Theorem~\ref{thm:main}
+fixes no net current, only an upper bound for each transition. It therefore gives Markov chains with the Born
+probabilities at every time step, built from the numbers $q_{ij}$ alone, and by Theorem~\ref{thm:short} their
+one-step probabilities of a jump can be taken to agree with Bell's rates to first order. The price is that no closed
+formula for $\Gamma$ is given.
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 The statement is a feasibility question for a flow, and the cut condition reduces to the positivity of the square of a
@@ -100,7 +123,8 @@ difference.
 Take a network with a source, a vertex for every $i$, a vertex for every $j$ and a sink, with capacity $p_i$ from the
 source to $i$, capacity $2q_{ij}^+$ from $i$ to $j$, and capacity $r_j$ from $j$ to the sink. A flow of value $1$
 saturates the edges at the source and at the sink, and its values on the middle edges are the required $\Gamma_{ij}$.
-By the max-flow min-cut theorem~\cite{FF} it is enough that every cut has capacity at least $1$.
+By the max-flow min-cut theorem~\cite{FF} it is enough that every cut has capacity at least $1$. (This is the finite
+case of the criterion of Kellerer~\cite{Ke} and Strassen~\cite{St} for a coupling below a given measure.)
 
 Let $I$ and $J$ be the sets of vertices $i$ and $j$ on the source side of a cut, and put $A=\sum_{i\in I}F_i$,
 $B=\sum_{j\in J}E_j$. Then $0\le A,B\le1$. The capacity of the cut is
@@ -115,10 +139,44 @@ $2\Re\tr(\rho AB)=\tr\bigl(\rho(AB+BA)\bigr)$, so
 \]
 \end{proof}
 
+\begin{remark}\label{rem:choice}
+The distribution $\Gamma$ can be chosen continuously. The admissible $\Gamma$ form a nonempty polytope, cut out by a
+fixed matrix with right-hand sides $p$, $r$ and $2q^+$, and such a polytope depends Lipschitz continuously on its
+right-hand sides~\cite{Ho,MS}. Its point with the smallest $\sum_{ij}\Gamma_{ij}^2$ is therefore a continuous function
+of $(\rho,F,E)$. It depends on $q$ only, so it respects every symmetry which preserves $q$. The set of solutions of a
+linear program with a fixed cost is also Lipschitz continuous in the right-hand sides~\cite{MS}, so the same rule
+applied to the distributions of smallest trace gives a continuous choice to which Theorem~\ref{thm:short} applies.
+\end{remark}
+
 \begin{proof}[Proof of Corollary~\ref{cor:unitary}]
 The operators $F_i=U^*e_ie_i^*U$ add up to $U^*U=1$, one has $p_i=|\beta_i|^2$, $r_j=|\alpha_j|^2$, and
 $\tr(\rho F_iE_j)=\alpha_j\overline{\beta_i}U_{ij}$. This gives the first bound. For the last one,
 $\sum_i\Gamma_{ij}^2/|U_{ij}|^2\le4|\alpha_j|^2\sum_i|\beta_i|^2$.
+\end{proof}
+
+\section{Short time steps}\label{sec:short}
+We prove Theorem~\ref{thm:short} by writing the admissible distributions as the flows of a linear program whose data
+converge to the current.
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+Here $r_j=\|P_j\psi\|^2$ and $p_i=\|P_ie^{-i\tau H}\psi\|^2$. Put $x_{ij}=\Gamma_{ij}/\tau$ for $i\ne j$. The column
+sums give $\Gamma_{jj}=r_j-\tau\sum_{i\ne j}x_{ij}$, and then the row sums say that
+\[
+ \sum_{i\ne j}(x_{ji}-x_{ij})=b_j,\qquad b_j=\frac{p_j-r_j}\tau .
+\]
+The off-diagonal constraints are $0\le x\le u$ with $u_{ij}=2q_{ij}^+/\tau$. For small $\tau$ the diagonal
+constraints $0\le\Gamma_{jj}\le2q_{jj}^+$ then hold automatically: if $r_j>0$, then $u$ is bounded and
+$q_{jj}=r_j-\sum_{i\ne j}q_{ij}=r_j-O(\tau)$, so that $\Gamma_{jj}=r_j-O(\tau)$ lies between $0$ and $2q_{jj}$; if
+$r_j=0$, then $P_j\psi=0$, the column $j$ of $q$ vanishes, and $\Gamma_{jj}=0$. Hence for small $\tau$ the
+distributions of Theorem~\ref{thm:main} are the $x$ with $0\le x\le u$ and the divergence condition, and the smallest
+trace means the largest $\sum_{i\ne j}x_{ij}$, since $\sum_j\Gamma_{jj}=1-\tau\sum_{i\ne j}x_{ij}$.
+
+As $\tau\to0$ one has $u_{ij}=J_{ij}^++O(\tau)$ and, since $J_{ji}=-J_{ij}$,
+$b_j=\sum_iJ_{ji}+O(\tau)=\sum_i(J_{ji}^+-J_{ij}^+)+O(\tau)$. Let $V(b,u)$ be the maximum of $\sum x$ over
+$0\le x\le u$ with divergence $b$. On the set of data for which the constraints are consistent, $V$ is Lipschitz
+continuous~\cite{Ho,MS}. This set contains $(b,u)$, by Theorem~\ref{thm:main}, and it contains the limit data, for
+which $x=J^+$ is admissible and clearly optimal. Hence $V(b,u)=\sum J^++O(\tau)$, the sum over $i\ne j$. A maximiser
+satisfies $x_{ij}\le u_{ij}\le J_{ij}^++O(\tau)$ for each pair and $\sum x=\sum J^++O(\tau)$, and therefore
+$x_{ij}=J_{ij}^++O(\tau)$ for each pair.
 \end{proof}
 
 \section{The factor two cannot be lowered}\label{sec:sharp}
@@ -142,6 +200,15 @@ $(r_2-p_2)^2/\sin^2\theta$, which tends to $4\varepsilon(1-\varepsilon)$ as $\th
 $|\alpha_2|^2=\varepsilon$ and $\varepsilon$ may be taken arbitrarily small.
 \end{remark}
 
+\begin{remark}\label{rem:mub}
+For particular measurements the factor can be smaller. For the two mutually unbiased bases of a qubit given by the
+Pauli matrices $X$ and $Z$, the best constant over all states is $4-2\sqrt2=1.17\ldots$. Indeed, if the state has
+Bloch vector $(x,y,z)$ and $s,t=\pm1$ are the two outcomes, then $q_{st}=(1+sx+tz)/4$. At most one entry is negative,
+and if none is we take $\Gamma=q$. In the other case we may assume that $x,z\ge0$ and $x+z>1$. Then $\Gamma_{--}=0$,
+and this forces $\Gamma_{-+}=(1-x)/2$, $\Gamma_{+-}=(1-z)/2$ and $\Gamma_{++}=(x+z)/2$. The first two are smaller
+than the corresponding entries of $q$, and $\Gamma_{++}/q_{++}=2(x+z)/(1+x+z)$ is largest when $x=z=1/\sqrt2$.
+\end{remark}
+
 \section*{Open problems}
 \begin{enumerate}
 \item Is there, for three measurements, a joint distribution of the three outcomes bounded by a constant multiple of
@@ -150,15 +217,16 @@ network with two layers is a joint distribution of two variables; there is no mi
 \item Does Theorem~\ref{thm:main} hold for measurements with a continuum of outcomes on an infinite-dimensional
 space? The cut inequality holds for all measurable sets, but $\Re\tr(\rho F(X)E(Y))$ need not extend to a signed
 measure on the product, so that its positive part may not be defined.
-\item Can $\Gamma$ be chosen by a formula, continuously in $\rho$ and the measurements, and compatibly with their
-symmetries? The max-flow theorem gives a polytope of solutions and selects no point of it.
-\item For which pairs of measurements is a factor smaller than $2$ enough? The example of
-Section~\ref{sec:sharp} uses two nearly equal bases. For two mutually unbiased bases in dimension $d$ the proof
-gives no better constant, since it uses of $A$ and $B$ only that $A^2\le A$ and $B^2\le B$.
-\item Is there a natural choice of $\Gamma$ whose short-time limit is Bell's process? When the positive currents
-$J_{ij}^+$ contain no directed cycle, the marginals and the bound force $\Gamma_{ij}=\tau J_{ij}^++o(\tau)$ for
-$i\ne j$. A circulation along a cycle can however be moved to the diagonal without violating the bound, so the
-max-flow argument alone does not select Bell's rates.
+\item Is there a closed formula for a choice of $\Gamma$? Remark~\ref{rem:choice} gives a continuous choice with the
+symmetries of $q$, as the solution of a quadratic program. The max-flow theorem produces no expression in $p$, $r$
+and $q$.
+\item What is the best constant for two mutually unbiased bases in dimension $d\ge3$? For $d=2$ it is $4-2\sqrt2$
+(Remark~\ref{rem:mub}), because one negative entry forces the whole distribution there. In higher dimension the
+entries which vanish leave many distributions, and the cut inequality used in Section~\ref{sec:proof} sees only that
+$A^2\le A$ and $B^2\le B$.
+\item Do the Markov chains built from the couplings of Theorem~\ref{thm:short} converge to Bell's process as
+$\tau\to0$? The theorem controls one step when $\tau$ is small compared with the positive numbers $\|P_j\psi\|^2$.
+This is not uniform in time when one of them approaches zero, where Bell's rates can be unbounded.
 \end{enumerate}
 
 \section*{Acknowledgments}
@@ -177,8 +245,9 @@ program (credit 530550103).
 The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
 
 \section*{Code and data availability}
-A program which solves the flow problem for random states and measurements, and evaluates the example of
-Section~\ref{sec:sharp}, is in the repository below. It is not used in any proof. No data are used.
+A program which solves the flow problem for random states and measurements, evaluates the example of
+Section~\ref{sec:sharp} and tests Theorem~\ref{thm:short} and Remark~\ref{rem:mub} on examples is in the repository
+below. It is not used in any proof. No data are used.
 
 \smallskip\noindent\url{https://github.com/yspennstate/margenau-hill-coupling}
 
@@ -187,7 +256,9 @@ This paper is part of a broader research project on AI systems that prove mathem
 proved Corollary~\ref{cor:unitary}, with the optimality of the constant $4$, in a private draft of 26 December 2026
 on Fourier entropy. A session of Claude Sonnet 5.6 (Anthropic), working in Claude Code, noticed that the argument
 holds for arbitrary states and measurements, proved Theorems~\ref{thm:main} and~\ref{thm:sharp} in this form, made
-the comparison with Bell's process, wrote the program, searched the literature and wrote the paper. No mathematician
+the comparison with Bell's process, wrote the program, searched the literature and wrote the paper. A second Claude
+session, which read the draft, pointed out the work of Barrett, Leifer and Tumulka, proved
+Theorem~\ref{thm:short}, and supplied Remarks~\ref{rem:choice} and~\ref{rem:mub}. No mathematician
 or physicist has checked the proofs, and no proof assistant was used. The agents worked with the shared memory Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}. The author set the research
 direction. The author takes full responsibility for the content.
@@ -199,6 +270,9 @@ Quantum computing and hidden variables.
 \bibitem{survey} D. R. M. Arvidsson-Shukur, W. F. Braasch Jr, S. De Bi\`evre, J. Dressel, A. N. Jordan, C. Langrenez, M. Lostaglio, J. S. Lundeen and N. Y. Halpern.
 Properties and applications of the Kirkwood--Dirac distribution.
 \emph{New J. Phys.} \textbf{26} (2024), 121201.
+\bibitem{BLT} J. Barrett, M. Leifer and R. Tumulka.
+Bell's jump process in discrete time.
+\emph{Europhys. Lett.} \textbf{72} (2005), 685--690.
 \bibitem{BD} G. Bacciagaluppi and M. Dickson.
 Dynamics for modal interpretations.
 \emph{Found. Phys.} \textbf{29} (1999), 1165--1201.
@@ -212,12 +286,24 @@ On the analogy between classical and quantum mechanics.
 \bibitem{FF} L. R. Ford and D. R. Fulkerson.
 Maximal flow through a network.
 \emph{Canad. J. Math.} \textbf{8} (1956), 399--404.
+\bibitem{Ho} A. J. Hoffman.
+On approximate solutions of systems of linear inequalities.
+\emph{J. Research Nat. Bur. Standards} \textbf{49} (1952), 263--265.
+\bibitem{Ke} H. G. Kellerer.
+Funktionen auf Produktr\"aumen mit vorgegebenen Marginal-Funktionen.
+\emph{Math. Ann.} \textbf{144} (1961), 323--344.
 \bibitem{K} J. G. Kirkwood.
 Quantum statistics of almost classical assemblies.
 \emph{Phys. Rev.} \textbf{44} (1933), 31--37.
 \bibitem{MH} H. Margenau and R. N. Hill.
 Correlation between measurements in quantum theory.
 \emph{Progr. Theoret. Phys.} \textbf{26} (1961), 722--738.
+\bibitem{MS} O. L. Mangasarian and T.-H. Shiau.
+Lipschitz continuity of solutions of linear inequalities, programs and complementarity problems.
+\emph{SIAM J. Control Optim.} \textbf{25} (1987), 583--595.
+\bibitem{St} V. Strassen.
+The existence of probability measures with given marginals.
+\emph{Ann. Math. Statist.} \textbf{36} (1965), 423--439.
 \bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, 2026,
 \url{https://github.com/yspennstate/brain-framework-public}.
 \bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain: the method, with a worked
