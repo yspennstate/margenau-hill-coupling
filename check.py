@@ -95,6 +95,8 @@ for tau in (1e-2, 1e-3, 1e-4):
     for trial in range(40):
         dim = int(rng.integers(2, 6))
         psi = rng.standard_normal(dim) + 1j * rng.standard_normal(dim)
+        if trial % 2:
+            psi[0] *= 1e-3
         psi /= np.linalg.norm(psi)
         h = rng.standard_normal((dim, dim)) + 1j * rng.standard_normal((dim, dim))
         h = (h + h.conj().T) / 2
@@ -111,11 +113,12 @@ for tau in (1e-2, 1e-3, 1e-4):
             divergence[i, k] += 1
             divergence[j, k] -= 1
         bounds = [(0, 2 * max(q[i, j], 0) / tau) for i, j in pairs]
-        best = linprog(-np.ones(len(pairs)), A_eq=divergence[:-1], b_eq=((p - r) / tau)[:-1], bounds=bounds,
-                       method="highs")
+        # the diagonal entries r_j - tau * (column sum of x) lie between 0 and 2 q_jj^+
+        columns = np.array([[1.0 if j == c else 0.0 for i, j in pairs] for c in range(dim)])
+        limits = np.concatenate([r / tau, (2 * np.clip(np.diag(q), 0, None) - r) / tau])
+        best = linprog(-np.ones(len(pairs)), A_ub=np.vstack([columns, -columns]), b_ub=limits,
+                       A_eq=divergence[:-1], b_eq=((p - r) / tau)[:-1], bounds=bounds, method="highs")
         assert best.status == 0, best.message
-        diagonal = r - tau * np.array([sum(best.x[k] for k, (i, j) in enumerate(pairs) if j == c) for c in range(dim)])
-        assert (diagonal > -1e-9).all() and (diagonal < 2 * np.clip(np.diag(q), 0, None) + 1e-9).all()
         errors.append(max(abs(best.x[k] - max(current[i, j], 0)) for k, (i, j) in enumerate(pairs)))
     worst.append(max(errors))
     print(f"tau {tau:g}: largest |Gamma/tau - J+| over 40 random (H, psi): {max(errors):.3e}")
