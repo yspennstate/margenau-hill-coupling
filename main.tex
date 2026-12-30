@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={A joint distribution inside the Margenau-Hill quasiprobability},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries A joint distribution inside the Margenau--Hill quasiprobability}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a state $\rho$ and two measurements $\{F_i\}$ and $\{E_j\}$ on a finite-dimensional space the numbers
+$\Re\tr(\rho F_iE_j)$, the Margenau--Hill quasiprobability, have the two outcome distributions as marginals but can be
+negative. We prove that there is always a joint distribution with the same marginals whose value at $(i,j)$ is at most
+twice the positive part of $\Re\tr(\rho F_iE_j)$. The factor two is best possible, already for a pure state of a qubit
+measured in two orthonormal bases. For a unitary transformation this is a coupling of the input and output
+probabilities which gives no weight to a pair with negative quasiprobability, and for a short time step the bound is
+the one of Bell's jump process.
+
+\smallskip\noindent\emph{MSC 2020:} 81P16, 60E05, 05C21.
+\emph{Keywords:} Margenau--Hill distribution, Kirkwood--Dirac distribution, coupling, max-flow min-cut, hidden
+variables.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let $\rho$ be a density matrix on a finite-dimensional Hilbert space, and let $(F_i)_{i\le m}$ and $(E_j)_{j\le n}$
+be two measurements, that is, positive operators with $\sum_iF_i=\sum_jE_j=1$. Put
+\[
+ p_i=\tr(\rho F_i),\qquad r_j=\tr(\rho E_j),\qquad q_{ij}=\Re\tr(\rho F_iE_j).
+\]
+The array $q$ is the real part of the distribution of Kirkwood~\cite{K} and Dirac~\cite{D}, and was studied by
+Margenau and Hill~\cite{MH}; see~\cite{survey} for a survey. It satisfies $\sum_jq_{ij}=p_i$ and
+$\sum_iq_{ij}=r_j$, but some of its entries can be negative, and then it is not a joint distribution. Of course the
+two distributions $p$ and $r$ have joint distributions, for example the product, but the product has nothing to do
+with $q$. We prove that some joint distribution fits under $2q^+$, where $q^+=\max(q,0)$. A star denotes the
+conjugate transpose.
+
+\begin{theorem}\label{thm:main}
+There are numbers $\Gamma_{ij}\ge0$ with $\sum_j\Gamma_{ij}=p_i$, $\sum_i\Gamma_{ij}=r_j$ and
+\[
+ \Gamma_{ij}\le2\,q_{ij}^+\qquad\text{for all }i,j.
+\]
+\end{theorem}
+
+In words, there is an honest joint distribution of the two outcomes which never puts weight on a pair whose
+quasiprobability is negative or zero, and elsewhere puts at most twice the quasiprobability. No assumption is made on
+the state or on the measurements.
+
+\begin{theorem}\label{thm:sharp}
+For every $c<2$ there are a pure state of a qubit and measurements in two orthonormal bases such that no joint
+distribution of $p$ and $r$ satisfies $\Gamma_{ij}\le c\,|\tr(\rho F_iE_j)|$ for all $i,j$.
+\end{theorem}
+
+So the factor two cannot be lowered, even if the positive part of $q$ is replaced by the modulus of the
+Kirkwood--Dirac distribution.
+
+\emph{Unitary transformations.} Let $U$ be a matrix with orthonormal columns, $\alpha$ a unit vector and
+$\beta=U\alpha$. For unitary $U$, Aaronson~\cite[Theorem~3]{A} showed with the max-flow min-cut theorem that the
+probabilities $|\alpha_j|^2$ and $|\beta_i|^2$ have a joint distribution with $\Gamma_{ij}\le|U_{ij}|$, and built
+hidden-variable theories from such flows. Theorem~\ref{thm:main}, applied to $\rho=\alpha\alpha^*$, $E_j=e_je_j^*$ and
+$F_i=U^*e_ie_i^*U$, gives a different bound, which involves the amplitudes.
+
+\begin{corollary}\label{cor:unitary}
+The probabilities $|\alpha_j|^2$ and $|\beta_i|^2$ have a joint distribution with
+\[
+ \Gamma_{ij}\le2\bigl(\Re\overline{\beta_i}\,U_{ij}\alpha_j\bigr)^+ .
+\]
+Consequently $\Gamma_{ij}\le2|\beta_i|\,|U_{ij}|\,|\alpha_j|$ and
+$\sum_{i:\,U_{ij}\ne0}\Gamma_{ij}^2/|U_{ij}|^2\le4|\alpha_j|^2$ for every $j$.
+\end{corollary}
+
+When no product $|\beta_i\alpha_j|$ exceeds $\frac12$, the second bound gives $\Gamma_{ij}\le|U_{ij}|$.
+
+\emph{Bell's jump process.} Let the state $\psi$ evolve with Hamiltonian $H$, let $P_j$ be projections summing to
+$1$, and let $J_{ij}=2\Im\langle\psi,P_iHP_j\psi\rangle$ be the probability current from $j$ to $i$. Bell~\cite{Bell}
+introduced the jump process on the labels which goes from $j$ to $i\ne j$ at the rate
+$J_{ij}^+/\|P_j\psi\|^2$; it has the Born probabilities at all times, see also~\cite{BD}. In a time step $\tau$ this
+asks for a joint distribution of the labels at times $t$ and $t+\tau$ with off-diagonal entries close to
+$\tau J_{ij}^+$. With $E_j=P_j$ and $F_i=e^{i\tau H}P_ie^{-i\tau H}$ one has, for $i\ne j$,
+\[
+ 2\,q_{ij}=\tau J_{ij}+O(\tau^2)\qquad(\tau\to0),
+\]
+so Theorem~\ref{thm:main} gives, for a time step of any length, a joint distribution obeying the bound which Bell's
+process obeys for infinitesimal steps.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+The statement is a feasibility question for a flow, and the cut condition reduces to the positivity of the square of a
+difference.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a network with a source, a vertex for every $i$, a vertex for every $j$ and a sink, with capacity $p_i$ from the
+source to $i$, capacity $2q_{ij}^+$ from $i$ to $j$, and capacity $r_j$ from $j$ to the sink. A flow of value $1$
+saturates the edges at the source and at the sink, and its values on the middle edges are the required $\Gamma_{ij}$.
+By the max-flow min-cut theorem~\cite{FF} it is enough that every cut has capacity at least $1$.
+
+Let $I$ and $J$ be the sets of vertices $i$ and $j$ on the source side of a cut, and put $A=\sum_{i\in I}F_i$,
+$B=\sum_{j\in J}E_j$. Then $0\le A,B\le1$. The capacity of the cut is
+\[
+ \sum_{i\notin I}p_i+\sum_{i\in I,\,j\notin J}2q_{ij}^++\sum_{j\in J}r_j
+ \ \ge\ 1-\tr(\rho A)+2\Re\tr\bigl(\rho A(1-B)\bigr)+\tr(\rho B).
+\]
+The right side equals $1+\tr(\rho A)+\tr(\rho B)-2\Re\tr(\rho AB)$. Now $A\ge A^2$, $B\ge B^2$ and
+$2\Re\tr(\rho AB)=\tr\bigl(\rho(AB+BA)\bigr)$, so
+\[
+ \tr(\rho A)+\tr(\rho B)-2\Re\tr(\rho AB)\ \ge\ \tr\bigl(\rho\,(A-B)^2\bigr)\ \ge\ 0.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unitary}]
+The operators $F_i=U^*e_ie_i^*U$ add up to $U^*U=1$, one has $p_i=|\beta_i|^2$, $r_j=|\alpha_j|^2$, and
+$\tr(\rho F_iE_j)=\alpha_j\overline{\beta_i}U_{ij}$. This gives the first bound. For the last one,
+$\sum_i\Gamma_{ij}^2/|U_{ij}|^2\le4|\alpha_j|^2\sum_i|\beta_i|^2$.
+\end{proof}
+
+\section{The factor two cannot be lowered}\label{sec:sharp}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Fix $\varepsilon\in(0,1)$ and let $\rho=\alpha\alpha^*$ with $\alpha=(\sqrt{1-\varepsilon},\sqrt\varepsilon)$. Let
+$E_j$ project on the $j$th basis vector $e_j$, and $F_i$ on $u_i$, where $u_1=(\cos\theta,\sin\theta)$ and
+$u_2=(\sin\theta,-\cos\theta)$. Put $\beta_i=\langle u_i,\alpha\rangle$. Then $p_i=\beta_i^2$, $r_2=\varepsilon$ and
+$\tr(\rho F_1E_2)=\beta_1\sqrt\varepsilon\sin\theta$. Every joint distribution of $p$ and $r$ has
+\[
+ \Gamma_{12}=r_2-\Gamma_{22}\ge r_2-p_2
+   =2\sqrt{\varepsilon(1-\varepsilon)}\,\sin\theta\cos\theta-(1-2\varepsilon)\sin^2\theta.
+\]
+As $\theta\downarrow0$ one has $\beta_1\to\sqrt{1-\varepsilon}$, so the ratio of $r_2-p_2$ to
+$|\tr(\rho F_1E_2)|$ tends to $2$.
+\end{proof}
+
+\begin{remark}
+The same family shows that the constant $4$ in Corollary~\ref{cor:unitary} is best possible: with $U$ the matrix
+with rows $u_1,u_2$, the single term $\Gamma_{12}^2/|U_{12}|^2$ is at least
+$(r_2-p_2)^2/\sin^2\theta$, which tends to $4\varepsilon(1-\varepsilon)$ as $\theta\downarrow0$, while
+$|\alpha_2|^2=\varepsilon$ and $\varepsilon$ may be taken arbitrarily small.
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Is there, for three measurements, a joint distribution of the three outcomes bounded by a constant multiple of
+the positive part of $\Re\tr(\rho F_iE_jG_k)$, for a fixed order of the operators? The proof uses that a flow in a
+network with two layers is a joint distribution of two variables; there is no min-cut criterion for three.
+\item Does Theorem~\ref{thm:main} hold for measurements with a continuum of outcomes on an infinite-dimensional
+space? The cut inequality holds for all measurable sets, but $\Re\tr(\rho F(X)E(Y))$ need not extend to a signed
+measure on the product, so that its positive part may not be defined.
+\item Can $\Gamma$ be chosen by a formula, continuously in $\rho$ and the measurements, and compatibly with their
+symmetries? The max-flow theorem gives a polytope of solutions and selects no point of it.
+\item For which pairs of measurements is a factor smaller than $2$ enough? The example of
+Section~\ref{sec:sharp} uses two nearly equal bases. For two mutually unbiased bases in dimension $d$ the proof
+gives no better constant, since it uses of $A$ and $B$ only that $A^2\le A$ and $B^2\le B$.
+\item Is there a natural choice of $\Gamma$ whose short-time limit is Bell's process? When the positive currents
+$J_{ij}^+$ contain no directed cycle, the marginals and the bound force $\Gamma_{ij}=\tau J_{ij}^++o(\tau)$ for
+$i\ne j$. A circulation along a cycle can however be moved to the diagonal without violating the bound, so the
+max-flow argument alone does not select Bell's rates.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, which is developed
+with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}. The paper
+builds on the flow argument of Aaronson~\cite{A}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data availability}
+A program which solves the flow problem for random states and measurements, and evaluates the example of
+Section~\ref{sec:sharp}, is in the repository below. It is not used in any proof. No data are used.
+
+\smallskip\noindent\url{https://github.com/yspennstate/margenau-hill-coupling}
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems that prove mathematical results. An OpenAI Codex agent
+proved Corollary~\ref{cor:unitary}, with the optimality of the constant $4$, in a private draft of 26 December 2026
+on Fourier entropy. A session of Claude Sonnet 5.6 (Anthropic), working in Claude Code, noticed that the argument
+holds for arbitrary states and measurements, proved Theorems~\ref{thm:main} and~\ref{thm:sharp} in this form, made
+the comparison with Bell's process, wrote the program, searched the literature and wrote the paper. No mathematician
+or physicist has checked the proofs, and no proof assistant was used. The agents worked with the shared memory Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}. The author set the research
+direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{A} S. Aaronson.
+Quantum computing and hidden variables.
+\emph{Phys. Rev. A} \textbf{71} (2005), 032325.
+\bibitem{survey} D. R. M. Arvidsson-Shukur, W. F. Braasch Jr, S. De Bi\`evre, J. Dressel, A. N. Jordan, C. Langrenez, M. Lostaglio, J. S. Lundeen and N. Y. Halpern.
+Properties and applications of the Kirkwood--Dirac distribution.
+\emph{New J. Phys.} \textbf{26} (2024), 121201.
+\bibitem{BD} G. Bacciagaluppi and M. Dickson.
+Dynamics for modal interpretations.
+\emph{Found. Phys.} \textbf{29} (1999), 1165--1201.
+\bibitem{Bell} J. S. Bell.
+Beables for quantum field theory.
+\emph{Phys. Rep.} \textbf{137} (1986), 49--54; reprinted in \emph{Speakable and Unspeakable in Quantum Mechanics},
+Cambridge University Press, 1987.
+\bibitem{D} P. A. M. Dirac.
+On the analogy between classical and quantum mechanics.
+\emph{Rev. Modern Phys.} \textbf{17} (1945), 195--199.
+\bibitem{FF} L. R. Ford and D. R. Fulkerson.
+Maximal flow through a network.
+\emph{Canad. J. Math.} \textbf{8} (1956), 399--404.
+\bibitem{K} J. G. Kirkwood.
+Quantum statistics of almost classical assemblies.
+\emph{Phys. Rev.} \textbf{44} (1933), 31--37.
+\bibitem{MH} H. Margenau and R. N. Hill.
+Correlation between measurements in quantum theory.
+\emph{Progr. Theoret. Phys.} \textbf{26} (1961), 722--738.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain: the method, with a worked
+example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+random states and measurements: smallest maximal flow 1.000000000000 (theorem: 1)
+eps 0.5   theta 0.1     forced/|q| 1.81763  column ratio 1.98007
+eps 0.5   theta 0.01    forced/|q| 1.98020  column ratio 1.99980
+eps 0.5   theta 0.0001  forced/|q| 1.99980  column ratio 2.00000
+eps 0.1   theta 0.1     forced/|q| 1.67637  column ratio 2.67429
+eps 0.1   theta 0.01    forced/|q| 1.96678  column ratio 3.50429
+eps 0.1   theta 0.0001  forced/|q| 1.99967  column ratio 3.59904
+eps 0.01  theta 0.1     forced/|q| 1.00167  column ratio 1.00333
+eps 0.01  theta 0.01    forced/|q| 1.89959  column ratio 3.57920
+eps 0.01  theta 0.0001  forced/|q| 1.99899  column ratio 3.95610
+PASSED
