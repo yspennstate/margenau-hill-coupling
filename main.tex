@@ -8,6 +8,7 @@
 \renewcommand{\Im}{\operatorname{Im}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \setlength{\emergencystretch}{2em}
@@ -25,8 +26,9 @@ negative. We prove that there is always a joint distribution with the same margi
 twice the positive part of $\Re\tr(\rho F_iE_j)$. The factor two is best possible, already for a pure state of a qubit
 measured in two orthonormal bases. For a unitary transformation this is a coupling of the input and output
 probabilities which gives no weight to a pair with negative quasiprobability. For a quantum evolution cut into short
-time steps, the couplings of this kind which change the outcome with the largest probability give Markov chains which
-converge to Bell's jump process.
+time steps of length $\tau$, the couplings of this kind which change the outcome with the largest probability give
+Markov chains which converge to Bell's jump process. The error is of order $\tau$ in total variation, and no choice of the
+couplings does better in general.
 \end{abstract}
 
 \noindent\emph{MSC 2020:} 81P16, 60E05, 05C21.
@@ -112,10 +114,18 @@ where $\Gamma^{(k)}$ is a distribution as in Theorem~\ref{thm:short} for $\psi_{
 $\|P_i\psi_{k\tau}\|^2$.
 
 \begin{corollary}\label{cor:bell}
-Let $(Y_t)$ be Bell's process for $\psi$, $H$ and the $P_j$, and let $T>0$. As $\tau\to0$, the total variation
-distance between the laws of $(X_0,X_1,\dots,X_n)$ and $(Y_0,Y_\tau,\dots,Y_{n\tau})$, where $n=\lfloor T/\tau\rfloor$,
-tends to $0$.
+Let $(Y_t)$ be Bell's process for $\psi$, $H$ and the $P_j$, let $T>0$, $0<\tau\le1$ and $n=\lfloor T/\tau\rfloor$. The
+total variation distance between the laws of $(X_0,X_1,\dots,X_n)$ and $(Y_0,Y_\tau,\dots,Y_{n\tau})$ is at most
+$CT\tau$, where $C$ depends only on $\|H\|$ and the number of labels.
 \end{corollary}
+
+The order $\tau$ cannot be improved, even if the smallest trace is not asked for.
+
+\begin{proposition}\label{prop:lower}
+There are $H$ with three labels, $\psi$, $T>0$ and $c>0$ such that for all small $\tau$, and for every choice of
+distributions $\Gamma^{(k)}$ of Theorem~\ref{thm:main} for $\psi_{k\tau}$, the total variation distance of
+Corollary~\ref{cor:bell} is at least $c\tau$.
+\end{proposition}
 
 Barrett, Leifer and Tumulka~\cite{BLT} studied the question of a Bell process in discrete time. From the numbers
 $q_{ij}$ one obtains the current $q_{ij}-q_{ji}$. They observed that it can move more probability away from a label
@@ -195,26 +205,63 @@ $\tau\sum J^+-O(\tau^2)$. So each difference $\Gamma_{ij}-\tau J_{ij}^+$ is $O(\
 \begin{proof}[Proof of Corollary~\ref{cor:bell}]
 Write $J_{ij}(t)$ and $r_j(t)$ for the current and the probability at time $t$. Bell's process has the jump rates
 $J_{ij}^+(t)/r_j(t)$. Since $H$ is bounded and there are finitely many labels, it exists, it is a Markov pure jump
-process, and $Y_t$ has the law $r(t)$~\cite[Theorem~1 and Proposition~1]{GT}. So it has finitely many jumps on bounded
-time intervals, and the expected number of its jumps from $j$ to $i$ in $[a,b]$ is $\int_a^bJ_{ij}^+(t)\,dt$. Both
-$(X_k)$ and $(Y_{k\tau})$ are Markov chains with law $r(k\tau)$ at step $k$. Replacing one transition kernel at a
-time, the total variation distance of the two path laws is at most
+process, and $Y_t$ has the law $r(t)$~\cite[Theorem~1 and Proposition~1]{GT}. So the expected number of its jumps from
+$j$ to $i$ in $[a,b]$ is $\int_a^bJ_{ij}^+(t)\,dt$, and after a jump to $i$ at time $s$ the next jump comes at the
+rate $\gamma_i(t)=\sum_lJ^+_{li}(t)/r_i(t)$, $t>s$. Both $(X_k)$ and $(Y_{k\tau})$ are Markov chains with law
+$r(k\tau)$ at step $k$. Replacing one transition kernel at a time, the total variation distance of the two path laws
+is at most
 \[
  \sum_{k<n}\sum_{i\ne j}\bigl|\Gamma^{(k)}_{ij}-\Gamma'^{(k)}_{ij}\bigr|,\qquad
  \Gamma'^{(k)}_{ij}=\mathbb P\bigl(Y_{(k+1)\tau}=i,\;Y_{k\tau}=j\bigr),
 \]
-where we used that the two arrays have the same column sums. By Theorem~\ref{thm:short},
-$\sum_{k<n}\sum_{i\ne j}|\Gamma^{(k)}_{ij}-\tau J^+_{ij}(k\tau)|=O(\tau)$. Let $N_{ij}(k)$ be the number of jumps from
-$j$ to $i$ in $(k\tau,(k+1)\tau]$ and $M_k=\sum_{i\ne j}N_{ij}(k)$. Then
-$\mathbb EN_{ij}(k)=\tau J^+_{ij}(k\tau)+O(\tau^2)$. On a path with $M_k\le1$ the indicator of the event
+where we used that the two arrays have the same column sums. Let $N_{ij}(k)$ be the number of jumps from $j$ to $i$ in
+$(k\tau,(k+1)\tau]$ and $M_k=\sum_{i\ne j}N_{ij}(k)$. By Theorem~\ref{thm:short}, and since $J^+_{ij}(t)$ is Lipschitz
+in $t$, both $\Gamma^{(k)}_{ij}$ and $\mathbb EN_{ij}(k)$ are $\tau J^+_{ij}(k\tau)+O(\tau^2)$. Here and below the
+constants depend only on $\|H\|$ and the number of labels. On a path with $M_k\le1$ the indicator of the event
 $\{Y_{k\tau}=j,\ Y_{(k+1)\tau}=i\}$, $i\ne j$, equals $N_{ij}(k)$. Hence
 \[
  \sum_{i\ne j}\bigl|\Gamma'^{(k)}_{ij}-\mathbb EN_{ij}(k)\bigr|
-   \le\mathbb E\bigl[(1+M_k)\,1_{\{M_k\ge2\}}\bigr]\le2\,\mathbb E\bigl[M_k\,1_{\{M_k\ge2\}}\bigr].
+   \le\mathbb E\bigl[(1+M_k)\,1_{\{M_k\ge2\}}\bigr]\le3\,\mathbb E\bigl[(M_k-1)^+\bigr].
 \]
-The sum of the right side over $k<n$ is at most $2\,\mathbb E[M\,1_{A_\tau}]$, where $M$ is the number of jumps in
-$[0,T]$ and $A_\tau$ is the event that two of them are less than $\tau$ apart. A path has finitely many jumps, so
-$1_{A_\tau}\to0$ almost surely, and $\mathbb EM<\infty$. Dominated convergence finishes the proof.
+So the distance is at most $O(n\tau^2)+3\,\mathbb E\sum_{k<n}(M_k-1)^+$. Now $(M_k-1)^+$ is the number of jumps in step
+$k$ which are followed by another jump in the same step. The sum over $k<n$ is therefore at most the number of jumps in
+$[0,T]$ which are followed by another one within time $\tau$, and the expectation of that number is at most
+\[
+ \sum_{i\ne j}\int_0^TJ^+_{ij}(s)\,\min\Bigl\{1,\int_s^{s+\tau}\gamma_i(t)\,dt\Bigr\}\,ds .
+\]
+The integrand is $O(\tau)$, although $\gamma_i$ is unbounded. Put $\rho_i(t)=\|P_i\psi_t\|$, which is Lipschitz with
+constant $\|H\|$, and recall that $J^+_{ij}\le2\|H\|\rho_i\rho_j$. If $\rho_i(s)\le2\|H\|\tau$, then
+$J^+_{ij}(s)\le4\|H\|^2\tau$. Otherwise $\rho_i(t)\ge\rho_i(s)/2$ for $s\le t\le s+\tau$, so that
+$\gamma_i(t)\le2\|H\|\sum_l\rho_l(t)/\rho_i(t)\le4\|H\|N^{1/2}/\rho_i(s)$, where $N$ is the number of labels, and
+\[
+ J^+_{ij}(s)\int_s^{s+\tau}\gamma_i(t)\,dt\le2\|H\|\rho_i(s)\cdot\frac{4\|H\|N^{1/2}\tau}{\rho_i(s)}
+   =8\|H\|^2N^{1/2}\tau .
+\]
+Altogether the distance is $O(T\tau)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Let $H$ be the adjacency matrix of the path $1-2-3$, let $P_j$ be the coordinate projections and
+$\psi=(e^{i\pi/8},1,e^{-i\pi/8})/\sqrt3$, and put $U=e^{-i\tau H}$. Since $U_{31}=-\tau^2/2+O(\tau^3)$, the entries
+$\psi_t(j)$ of $\psi_t$ satisfy
+\[
+ q_{31}=\Re\Bigl(\overline{(U\psi_t)(3)}\,U_{31}\,\psi_t(1)\Bigr)
+   =-\frac{\tau^2}2\,\Re\Bigl(\overline{\psi_t(3)}\,\psi_t(1)\Bigr)+O(\tau^3),
+\]
+and at $t=0$ the last real part is $\cos(\pi/4)/3>0$. Hence there are $t_0,\tau_0>0$ with $q_{31}<0$ for
+$0\le t\le t_0$ and $0<\tau\le\tau_0$. Then $\Gamma^{(k)}_{31}=0$ when $k\tau\le t_0$: the chain does not go from
+$1$ to $3$ in such a step. In Bell's process $J_{31}=0$ identically, while $J_{21}$ and $J_{32}$ equal
+$\frac23\sin(\pi/8)>0$ at $t=0$. Take $t_0$ so small that for $0\le t\le t_0+\tau_0$ all $r_j(t)\ge1/6$ and
+$J_{21}(t),J_{32}(t)$ are bounded below; then all jump rates are bounded. Let
+$A_k=\{Y_{k\tau}=1,\ Y_{(k+1)\tau}=3\}$ for $k<n=\lfloor t_0/\tau\rfloor$. The paths with one jump from $1$ to $2$ in
+the first half of the step, one from $2$ to $3$ in the second half and no other show that
+$\mathbb P(A_k)\ge a\tau^2$ with $a>0$. The event $A_k$ needs two jumps in step $k$, so that $A_m$ has probability at
+most $b\tau^2$ given the path up to time $m\tau$, and therefore $\mathbb P(A_k\cap A_m)\le b^2\tau^4$ for $k<m$. Hence
+\[
+ \mathbb P\Bigl(\bigcup_{k<n}A_k\Bigr)\ge\sum_{k<n}\mathbb P(A_k)-\sum_{k<m<n}\mathbb P(A_k\cap A_m)
+   \ge na\tau^2-\frac{n^2b^2\tau^4}2\ge c\tau
+\]
+for small $\tau$, while the chain gives the corresponding event probability zero. Take $T=t_0$.
 \end{proof}
 
 \section{The factor two cannot be lowered}\label{sec:sharp}
@@ -262,9 +309,9 @@ and $q$.
 (Remark~\ref{rem:mub}), because one negative entry forces the whole distribution there. In higher dimension the
 entries which vanish leave many distributions, and the cut inequality used in Section~\ref{sec:proof} sees only that
 $A^2\le A$ and $B^2\le B$.
-\item How fast is the convergence in Corollary~\ref{cor:bell}? Is the total variation distance $O(\tau)$? The proof
-gives no rate, because the number of pairs of jumps closer than $\tau$ is controlled by dominated convergence only,
-and Bell's rates are unbounded where some $\|P_j\psi_t\|$ vanishes.
+\item What is the limit of $\tau^{-1}$ times the distance in Corollary~\ref{cor:bell}, and which choice of $\Gamma$
+makes it smallest? The upper bound counts against the chain every path of Bell's process with two jumps in one step,
+and Proposition~\ref{prop:lower} uses only one kind of such path, so neither argument computes the constant.
 \end{enumerate}
 
 \section*{Acknowledgments}
@@ -296,7 +343,8 @@ on Fourier entropy. A session of Claude Sonnet 5.6 (Anthropic), working in Claud
 holds for arbitrary states and measurements, proved Theorems~\ref{thm:main} and~\ref{thm:sharp} in this form, made
 the comparison with Bell's process, wrote the program, searched the literature and wrote the paper. A second session of
 Claude Sonnet 5.6, which read the drafts, pointed out the work of Barrett, Leifer and Tumulka, proved
-Theorem~\ref{thm:short} and Corollary~\ref{cor:bell}, and supplied Remarks~\ref{rem:choice} and~\ref{rem:mub}. No mathematician
+Theorem~\ref{thm:short} and the convergence in Corollary~\ref{cor:bell}, and supplied Remarks~\ref{rem:choice}
+and~\ref{rem:mub}. The first session then proved the rate in Corollary~\ref{cor:bell}, and the second Proposition~\ref{prop:lower}. No mathematician
 or physicist has checked the proofs, and no proof assistant was used. The agents worked with the shared memory Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}. The author set the research
 direction. The author takes full responsibility for the content.

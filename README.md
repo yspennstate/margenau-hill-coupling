@@ -10,7 +10,8 @@ have the two outcome distributions as marginals but can be negative. The paper s
 - the factor 2 cannot be lowered, already for a pure state of a qubit and two orthonormal bases;
 - for a quantum evolution cut into steps of length tau, the couplings of this kind which change the outcome with the
   largest probability follow the probability current with an error of order tau^2, uniformly in the state, and the
-  Markov chains built from them converge to Bell's jump process in total variation.
+  Markov chains built from them converge to Bell's jump process in total variation at the rate tau, which cannot
+  be improved.
 
 The last point bears on Barrett, Leifer and Tumulka, "Bell's jump process in discrete time" (2005). They showed that
 the current formed from the same numbers can move more probability than a label carries. Here only an upper bound is

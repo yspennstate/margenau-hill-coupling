@@ -12,4 +12,11 @@ tau 0.01: largest |Gamma/tau - J+| over 40 random (H, psi): 3.828e-02
 tau 0.001: largest |Gamma/tau - J+| over 40 random (H, psi): 3.841e-03
 tau 0.0001: largest |Gamma/tau - J+| over 40 random (H, psi): 3.842e-04
 Pauli bases: largest constant on the grid 1.171573, 4 - 2 sqrt 2 = 1.171573
+tau 1/20: sum over steps of |Gamma - Gamma'| = 3.8944e-02, divided by tau 0.7789
+tau 1/40: sum over steps of |Gamma - Gamma'| = 1.9878e-02, divided by tau 0.7951
+tau 1/80: sum over steps of |Gamma - Gamma'| = 9.9309e-03, divided by tau 0.7945
+tau 0.1: largest q_31 for t in [0, 0.2] -1.04e-03; P(Y_tau=3, Y_0=1)/tau^2 = 0.0876 (limit 0.0976)
+tau 0.03: largest q_31 for t in [0, 0.2] -9.96e-05; P(Y_tau=3, Y_0=1)/tau^2 = 0.0949 (limit 0.0976)
+tau 0.01: largest q_31 for t in [0, 0.2] -1.12e-05; P(Y_tau=3, Y_0=1)/tau^2 = 0.0968 (limit 0.0976)
+tau 0.003: largest q_31 for t in [0, 0.2] -1.02e-06; P(Y_tau=3, Y_0=1)/tau^2 = 0.0974 (limit 0.0976)
 PASSED

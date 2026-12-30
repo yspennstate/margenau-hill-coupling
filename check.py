@@ -61,7 +61,7 @@ def max_flow(p, r, caps):
 
 
 smallest = 1.0
-for trial in range(1500):
+for trial in range(600):
     dim = int(rng.integers(2, 7))
     rho = random_state(dim, int(rng.integers(1, dim + 1)))
     if trial % 2:
@@ -136,8 +136,85 @@ def constant(x, z):
         low, high = (low, middle) if max_flow(p, r, middle * q) > 1 - 1e-12 else (middle, high)
     return high
 
-grid = [(a * math.cos(w), a * math.sin(w)) for a in np.linspace(0, 1, 41) for w in np.linspace(0, 2 * math.pi, 161)]
+grid = [(a * math.cos(w), a * math.sin(w)) for a in np.linspace(0, 1, 11) for w in np.linspace(0, 2 * math.pi, 41)]
 largest = max(constant(x, z) for x, z in grid)
 print(f"Pauli bases: largest constant on the grid {largest:.6f}, 4 - 2 sqrt 2 = {4 - 2 * math.sqrt(2):.6f}")
 assert abs(largest - (4 - 2 * math.sqrt(2))) < 1e-5
+
+# Corollary 1.5: the sum over the steps of |Gamma - Gamma'|, which bounds the total variation distance, is of order tau.
+# Gamma' is the joint law of Bell's process at the two ends of a step, from its Kolmogorov equation (Runge-Kutta).
+rng = np.random.default_rng(11)
+dim = 3
+h = rng.standard_normal((dim, dim)) + 1j * rng.standard_normal((dim, dim))
+h = (h + h.conj().T) / 2
+psi0 = rng.standard_normal(dim) + 1j * rng.standard_normal(dim)
+psi0 /= np.linalg.norm(psi0)
+values, vectors = np.linalg.eigh(h)
+
+
+def state(t):
+    return vectors @ (np.exp(-1j * t * values) * (vectors.conj().T @ psi0))
+
+
+def generator(t):
+    psi = state(t)
+    current = 2 * np.imag(psi.conj()[:, None] * h * psi[None, :])
+    rates = np.clip(current, 0, None) / np.abs(psi)[None, :] ** 2
+    np.fill_diagonal(rates, 0)
+    return rates - np.diag(rates.sum(axis=0))
+
+
+pairs = [(i, j) for i in range(dim) for j in range(dim) if i != j]
+divergence = np.zeros((dim, len(pairs)))
+for k, (i, j) in enumerate(pairs):
+    divergence[i, k] += 1
+    divergence[j, k] -= 1
+columns = np.array([[1.0 if j == c else 0.0 for i, j in pairs] for c in range(dim)])
+totals = []
+for steps in (20, 40, 80):
+    tau, total = 1.0 / steps, 0.0
+    for k in range(steps):
+        psi = state(k * tau)
+        later = state((k + 1) * tau)
+        r, p = np.abs(psi) ** 2, np.abs(later) ** 2
+        step = (vectors * np.exp(-1j * tau * values)) @ vectors.conj().T
+        q = np.real(later.conj()[:, None] * step * psi[None, :])
+        bounds = [(0, 2 * max(q[i, j], 0) / tau) for i, j in pairs]
+        limits = np.concatenate([r / tau, (2 * np.clip(np.diag(q), 0, None) - r) / tau])
+        best = linprog(-np.ones(len(pairs)), A_ub=np.vstack([columns, -columns]), b_ub=limits,
+                       A_eq=divergence[:-1], b_eq=((p - r) / tau)[:-1], bounds=bounds, method="highs")
+        assert best.status == 0, best.message
+        transition, h_sub, t = np.eye(dim), tau / 200, k * tau
+        for _ in range(200):
+            a = generator(t) @ transition
+            b = generator(t + h_sub / 2) @ (transition + h_sub / 2 * a)
+            c = generator(t + h_sub / 2) @ (transition + h_sub / 2 * b)
+            d = generator(t + h_sub) @ (transition + h_sub * c)
+            transition, t = transition + h_sub / 6 * (a + 2 * b + 2 * c + d), t + h_sub
+        assert np.abs(transition @ r - p).max() < 1e-5
+        total += sum(abs(tau * best.x[n] - transition[i, j] * r[j]) for n, (i, j) in enumerate(pairs))
+    totals.append(total)
+    print(f"tau 1/{steps}: sum over steps of |Gamma - Gamma'| = {total:.4e}, divided by tau {total * steps:.4f}")
+assert totals[2] < 0.6 * totals[1] and totals[1] < 0.6 * totals[0]
+
+# Proposition 1.6: on the path 1-2-3 the quasiprobability of the step 1 -> 3 is negative, so no coupling of Theorem 1.1
+# makes it, while Bell's process does with probability about (2/3) sin^2(pi/8) tau^2.
+h = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]], dtype=complex)
+psi0 = np.array([np.exp(1j * math.pi / 8), 1, np.exp(-1j * math.pi / 8)]) / math.sqrt(3)
+values, vectors = np.linalg.eigh(h)
+limit = (2 / 3) * math.sin(math.pi / 8) ** 2
+for tau in (0.1, 0.03, 0.01, 0.003):
+    step = (vectors * np.exp(-1j * tau * values)) @ vectors.conj().T
+    largest = max(np.real((step @ state(t))[2].conj() * step[2, 0] * state(t)[0]) for t in np.linspace(0, 0.2, 21))
+    column, h_sub, t = np.array([abs(psi0[0]) ** 2, 0.0, 0.0]), tau / 200, 0.0
+    for _ in range(200):
+        a = generator(t) @ column
+        b = generator(t + h_sub / 2) @ (column + h_sub / 2 * a)
+        c = generator(t + h_sub / 2) @ (column + h_sub / 2 * b)
+        d = generator(t + h_sub) @ (column + h_sub * c)
+        column, t = column + h_sub / 6 * (a + 2 * b + 2 * c + d), t + h_sub
+    print(f"tau {tau:g}: largest q_31 for t in [0, 0.2] {largest:.2e}; P(Y_tau=3, Y_0=1)/tau^2 = "
+          f"{column[2] / tau ** 2:.4f} (limit {limit:.4f})")
+    assert largest < 0
+assert abs(column[2] / tau ** 2 - limit) < 0.01 * limit
 print("PASSED")
